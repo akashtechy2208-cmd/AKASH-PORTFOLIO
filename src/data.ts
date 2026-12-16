@@ -644,6 +644,68 @@ export const defaultPortfolioContent: PortfolioContent = {
   education,
 }
 
+export function resolveAssetUrl(url: string): string {
+  if (!url) return url
+  const base = import.meta.env.BASE_URL || '/'
+  if (
+    url.startsWith('http://') ||
+    url.startsWith('https://') ||
+    url.startsWith('data:') ||
+    url.startsWith('blob:') ||
+    url.startsWith('#')
+  ) {
+    return url
+  }
+  if (base !== '/' && url.startsWith(base)) {
+    return url
+  }
+  if (url.startsWith('/')) {
+    return `${base}${url.slice(1)}`
+  }
+  return url
+}
+
+export function resolvePortfolioAssets(content: PortfolioContent): PortfolioContent {
+  return {
+    ...content,
+    resumeUrl: content.resumeUrl ? resolveAssetUrl(content.resumeUrl) : content.resumeUrl,
+    heroImage: content.heroImage
+      ? { ...content.heroImage, src: resolveAssetUrl(content.heroImage.src) }
+      : content.heroImage,
+    internships: content.internships.map((item) => ({
+      ...item,
+      certificate: item.certificate
+        ? { ...item.certificate, src: resolveAssetUrl(item.certificate.src) }
+        : item.certificate,
+    })),
+    projects: content.projects.map((project) => ({
+      ...project,
+      image: project.image ? { ...project.image, src: resolveAssetUrl(project.image.src) } : project.image,
+      images: project.images?.map((img) => ({ ...img, src: resolveAssetUrl(img.src) })),
+      video: project.video ? { ...project.video, src: resolveAssetUrl(project.video.src) } : project.video,
+      report: project.report ? { ...project.report, src: resolveAssetUrl(project.report.src) } : project.report,
+    })),
+    certifications: content.certifications.map((cert) => ({
+      ...cert,
+      image: cert.image ? { ...cert.image, src: resolveAssetUrl(cert.image.src) } : cert.image,
+    })),
+    achievements: content.achievements.map((achievement) => ({
+      ...achievement,
+      images: achievement.images.map((img) => ({ ...img, src: resolveAssetUrl(img.src) })),
+      achievementPage: achievement.achievementPage
+        ? {
+            ...achievement.achievementPage,
+            images: achievement.achievementPage.images.map((img) => ({ ...img, src: resolveAssetUrl(img.src) })),
+          }
+        : achievement.achievementPage,
+    })),
+    communities: content.communities.map((community) => ({
+      ...community,
+      image: { ...community.image, src: resolveAssetUrl(community.image.src) },
+    })),
+  }
+}
+
 export function applyPortfolioContent(content: PortfolioContent) {
   skills = content.skills
   internships = content.internships

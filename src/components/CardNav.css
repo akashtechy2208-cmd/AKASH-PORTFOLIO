@@ -17,7 +17,7 @@
   z-index: 10;
   height: var(--cn-bar);
   border-radius: var(--cn-radius);
-  overflow: hidden;
+  overflow: clip;
   background: var(--cn-panel);
   box-shadow: var(--cn-shadow);
   -webkit-backdrop-filter: var(--cn-blur);
@@ -122,7 +122,7 @@
 .card-nav__menu-label {
   position: relative;
   display: inline-grid;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .card-nav__word {
@@ -341,7 +341,7 @@
   flex: none;
   width: 14px;
   height: 14px;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .card-nav__arrow-icon {

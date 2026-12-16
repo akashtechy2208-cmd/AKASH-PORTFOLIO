@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useState, type AnchorHTMLAttributes, type Fo
 import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, CalendarDays, Code, Download, ExternalLink, Mail, Network, ShieldCheck } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Link, Route, Routes, useLocation, useParams } from 'react-router-dom'
-import { eventCertificates, type PortfolioContent } from './data'
+import { eventCertificates, resolveAssetUrl, type PortfolioContent } from './data'
 import CardNav from './components/CardNav.jsx'
 import CardSwap, { Card } from './components/CardSwap.jsx'
 import CircularCarousel from './components/CircularCarousel.jsx'
@@ -114,7 +114,7 @@ function App() {
       </div>
       {location.pathname === '/community' && (
         <div className="community-page-transition" aria-hidden="true">
-          <img src="/images/gamkers-logo.png" alt="" />
+          <img src={resolveAssetUrl('/images/gamkers-logo.png')} alt="" />
         </div>
       )}
       {showIntro && (
@@ -212,14 +212,14 @@ function CardNavLink({ href, className, ...props }: AnchorHTMLAttributes<HTMLAnc
 
 function HomePage({ content }: { content: PortfolioContent }) {
   const technologyIconSources: Record<string, string> = {
-    'Active Directory': '/images/technology-logos/active-directory.svg',
-    BloodHound: '/images/technology-logos/bloodhound.svg',
-    Wireshark: '/images/technology-logos/wireshark.svg',
-    Python: '/images/technology-logos/python.svg',
-    Wazuh: '/images/technology-logos/wazuh.svg',
-    Snort: '/images/technology-logos/snort.svg',
-    Nmap: '/images/technology-logos/nmap.png',
-    ESP32: '/images/technology-logos/esp32.svg',
+    'Active Directory': resolveAssetUrl('/images/technology-logos/active-directory.svg'),
+    BloodHound: resolveAssetUrl('/images/technology-logos/bloodhound.svg'),
+    Wireshark: resolveAssetUrl('/images/technology-logos/wireshark.svg'),
+    Python: resolveAssetUrl('/images/technology-logos/python.svg'),
+    Wazuh: resolveAssetUrl('/images/technology-logos/wazuh.svg'),
+    Snort: resolveAssetUrl('/images/technology-logos/snort.svg'),
+    Nmap: resolveAssetUrl('/images/technology-logos/nmap.png'),
+    ESP32: resolveAssetUrl('/images/technology-logos/esp32.svg'),
   }
   const technologyLogoItems = content.technologyLogos.map((title) => ({
     title: title === 'Wazuh' ? undefined : title,
@@ -288,7 +288,7 @@ function HomePage({ content }: { content: PortfolioContent }) {
         <div className="hero-image-frame">
           <ReflectiveCard
             name="AKASH M"
-            imageSrc={content.heroImage?.src ?? '/images/akash-hero.jpeg'}
+            imageSrc={resolveAssetUrl(content.heroImage?.src ?? '/images/akash-hero.jpeg')}
             imageAlt={content.heroImage?.alt ?? 'Akash standing in a burgundy shirt'}
             role="Cybersecurity / Penetration Testing"
             badge="PROFILE"
@@ -359,7 +359,7 @@ function HomePage({ content }: { content: PortfolioContent }) {
 
       <section className="my-story-section" aria-label="My story">
         <ScrollExpand
-          src="/images/my-story.jpeg"
+          src={resolveAssetUrl('/images/my-story.jpeg')}
           alt="Akash standing beside his motorcycle"
           title="My Story"
           scrollHint="Scroll to read my story"
@@ -397,7 +397,7 @@ function AboutPage({ content }: { content: PortfolioContent }) {
   return (
     <PageFrame index="01" eyebrow="ABOUT" title="Security is a practice of asking better questions." intro="A junior penetration tester focused on Windows domain security, Active Directory enumeration, authentication mechanisms, and attack-path analysis.">
       <div className="about-grid">
-        <div className="about-image"><HalftoneReveal src="/images/akash-about.jpeg" alt="Akash M wearing a burgundy shirt" label="Profile photograph" /></div>
+        <div className="about-image"><HalftoneReveal src={resolveAssetUrl('/images/akash-about.jpeg')} alt="Akash M wearing a burgundy shirt" label="Profile photograph" /></div>
         <div className="about-copy">
           <h2>Professional introduction</h2>
           <p>Familiar with Kerberos, LDAP, SMB, NTLM, and common Active Directory assessment techniques, including Kerberoasting, AS-REP Roasting, and NTLM relay testing in controlled lab environments.</p>
@@ -652,7 +652,7 @@ function EventsPage({ content }: { content: PortfolioContent }) {
   ))
   const activeCertificate = eventCertificates[activeCertificateIndex] || eventCertificates[0]
   const carouselItems = eventCertificates.map((certificate) => ({
-    src: certificate.image.src,
+    src: resolveAssetUrl(certificate.image.src),
     alt: certificate.image.alt,
     title: certificate.title,
     subtitle: certificate.date,
@@ -705,7 +705,7 @@ function EventsPage({ content }: { content: PortfolioContent }) {
                 {activeCertificate.venue && <span>{activeCertificate.venue}</span>}
               </div>
             </div>
-            <a className="event-certificate-details__open" href={activeCertificate.image.src} target="_blank" rel="noreferrer">
+            <a className="event-certificate-details__open" href={resolveAssetUrl(activeCertificate.image.src)} target="_blank" rel="noreferrer">
               Open certificate <ExternalLink size={14} />
             </a>
           </article>

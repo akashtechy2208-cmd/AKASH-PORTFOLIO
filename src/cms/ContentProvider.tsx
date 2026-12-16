@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react
 import {
   applyPortfolioContent,
   defaultPortfolioContent,
+  resolvePortfolioAssets,
   type PortfolioContent,
 } from '../data'
 import { parsePortfolioContent } from './contentSchema'
@@ -152,14 +153,15 @@ async function fetchPublishedPortfolio(): Promise<FetchResult> {
 }
 
 export function ContentProvider({ children }: { children: ReactNode }) {
-  const [content, setContent] = useState(defaultPortfolioContent)
+  const [content, setContent] = useState(() => resolvePortfolioAssets(defaultPortfolioContent))
   const [contentSource, setContentSource] = useState<ContentSource>('bundled')
   const [updatedAt, setUpdatedAt] = useState<string | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
 
   const installContent = useCallback((nextContent: PortfolioContent, nextUpdatedAt?: string | null) => {
-    applyPortfolioContent(nextContent)
-    setContent(nextContent)
+    const resolved = resolvePortfolioAssets(nextContent)
+    applyPortfolioContent(resolved)
+    setContent(resolved)
     setContentSource('supabase')
     if (nextUpdatedAt !== undefined) {
       setUpdatedAt(nextUpdatedAt)
